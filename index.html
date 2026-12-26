@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Sushant Kumar Portfolio</title>
+    <meta name="claude:search"
+        content="Personal portfolio of Sushant Kumar, a data and Python developer. It has a boot intro, a moving particle network, skills orbiting a photo, tilting project cards and a terminal you can type commands into.">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #07070d;
+            --card: #ffffff0a;
+            --line: #ffffff1c;
+            --ink: #eef0f8;
+            --mute: #9aa0b8;
+            --a: #5ef2d6;
+            --b: #a98bff;
+            --c: #ff7eb6
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font: 300 15px/1.65 Outfit, system-ui, sans-serif;
+            overflow-x: hidden
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        button,
+        input {
+            font: inherit;
+            color: inherit
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-weight: 700;
+            line-height: 1.2
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            margin-bottom: 22px
+        }
+
+        h3 {
+            font-size: 1.05rem
+        }
+
+        .mono {
+            font: 400 .75rem 'JetBrains Mono', monospace;
+            color: var(--a)
+        }
+
+        .wrap {
+            max-width: 960px;
+            margin: auto;
+            padding: 64px 20px;
+            scroll-margin-top: 60px
+        }
+
+        .grad {
+            background: linear-gradient(90deg, var(--a), var(--b), var(--c), var(--a));
+            background-size: 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shine 5s linear infinite
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 300%
+            }
+        }
+
+        .glass {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            backdrop-filter: blur(8px)
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform .2s, box-shadow .2s
+        }
+
+        .btn:hover,
+        .btn:active {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px #a98bff55
+        }
+
+        .fill {
+            background: linear-gradient(90deg, var(--a), var(--b));
+            color: #07070d;
+            border: 0
+        }
+
+        .rv {
+            opacity: 0;
+            transform: translateY(46px) scale(.95);
+            transition: opacity .7s, transform .7s cubic-bezier(.2, .9, .2, 1.2)
+        }
+
+        .rv.in {
+            opacity: 1;
+            transform: none
+        }
+
+        body.calm * {
+            animation: none !important;
+            transition: none !important
+        }
+    </style>
+</head>
+
+<body>
+    <style>
+        #boot {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: var(--bg);
+            display: grid;
+            place-content: center;
+            transition: opacity .5s, visibility .5s
+        }
+
+        #boot.done {
+            opacity: 0;
+            visibility: hidden
+        }
+
+        #boot i {
+            display: block;
+            width: 220px;
+            height: 3px;
+            margin-top: 12px;
+            background: linear-gradient(90deg, var(--a), var(--b));
+            transform-origin: left;
+            animation: load 1.3s ease-out forwards
+        }
+
+        @keyframes load {
+            from {
+                transform: scaleX(0)
+            }
+        }
+
+        #net {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1
+        }
+
+        #prog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--a), var(--c));
+            transform: scaleX(0);
+            transform-origin: left;
+            z-index: 40
+        }
+
+        #light {
+            position: fixed;
+            left: 50%;
+            top: 30%;
+            width: 420px;
+            height: 420px;
+            margin: -210px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #a98bff2b, transparent 65%);
+            pointer-events: none;
+            z-index: -1;
+            transition: left .15s, top .15s
+        }
+
+        nav {
+            position: sticky;
+            top: 10px;
+            z-index: 30;
+            width: max-content;
+            max-width: 96%;
+            margin: 10px auto 0;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            padding: 8px 14px;
+            font-size: .85rem
+        }
+
+        nav button {
+            background: none;
+            border: 0;
+            cursor: pointer
+        }
+
+        .spark {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 45
+        }
+    </style>
+    <div id="boot" aria-hidden="true"><span class="mono">&gt; loading sushant.portfolio ...</span><i></i></div>
+    <canvas id="net" aria-hidden="true"></canvas>
+    <div id="light"></div>
+    <div id="prog"></div>
+    <nav class="glass"><a href="#work">Work</a><a href="#play">Play</a><a href="#term">Terminal</a><a
+            href="#skills">Skills</a><a href="#contact">Contact</a><button class="dotbtn" id="theme"
+            style="background:var(--a)" aria-label="Change color theme"></button><button id="motion"
+            aria-label="Pause or play animations">⏸</button></nav>
+
+    <style>
+        .hero {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 30px;
+            align-items: center;
+            min-height: 82vh;
+            overflow: clip
+        }
+
+        .hero h1 {
+            font-size: clamp(1.9rem, 4.5vw, 3rem);
+            margin: 10px 0
+        }
+
+        .type {
+            font-size: 1.15rem;
+            min-height: 2em
+        }
+
+        .type:after {
+            content: "▍";
+            color: var(--a);
+            animation: blink 1s steps(1) infinite
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0
+            }
+        }
+
+        .orbit {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            justify-self: center
+        }
+
+        .ring {
+            position: absolute;
+            inset: 0;
+            border: 1px dashed var(--line);
+            border-radius: 50%;
+            animation: spin 18s linear infinite
+        }
+
+        @keyframes spin {
+            to {
+                rotate: 360deg
+            }
+        }
+
+        .chip {
+            position: absolute;
+            width: 74px;
+            height: 28px;
+            margin: -14px -37px;
+            border-radius: 20px;
+            background: #12121f;
+            border: 1px solid var(--line);
+            display: grid;
+            place-items: center;
+            animation: spin 18s linear infinite reverse
+        }
+
+        .blob {
+            position: absolute;
+            inset: 45px;
+            padding: 3px;
+            background: linear-gradient(135deg, var(--a), var(--b), var(--c));
+            animation: morph 7s ease-in-out infinite
+        }
+
+        @keyframes morph {
+
+            0%,
+            100% {
+                border-radius: 42% 58% 60% 40%/45% 45% 55% 55%
+            }
+
+            50% {
+                border-radius: 60% 40% 38% 62%/58% 62% 38% 42%
+            }
+        }
+
+        .face {
+            width: 100%;
+            height: 100%;
+            border-radius: inherit;
+            overflow: hidden;
+            background: #12121f;
+            display: grid;
+            place-items: center;
+            font-size: 3rem;
+            font-weight: 700;
+            position: relative
+        }
+
+        .face img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top
+        }
+
+        @media(max-width:700px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center
+            }
+
+            .orbit {
+                order: -1
+            }
+        }
+    </style>
+    <header class="wrap hero">
+        <div>
+            <p class="mono">● OPEN TO WORK · FRESHER</p>
+            <h1>Hi, I'm <span class="grad">Sushant Kumar</span></h1>
+            <p class="type" id="type">Python Developer</p>
+            <p style="color:var(--mute);margin-bottom:18px">I turn data and ideas into dashboards, bots and AI tools.
+            </p>
+            <a class="btn fill" href="#work">View work</a> <a class="btn" href="#contact">Hire me</a> <a class="btn"
+                href="resume.pdf" download="resume.pdf">Resume ↓</a>
+        </div>
+        <div class="orbit">
+            <div class="ring mono">
+                <span class="chip" style="left:50%;top:0">Python</span><span class="chip"
+                    style="left:100%;top:50%">SQL</span><span class="chip" style="left:50%;top:100%">FastAPI</span><span
+                    class="chip" style="left:0;top:50%">Django</span>
+            </div>
+            <div class="blob">
+                <div class="face">SK<img src="photo.png" alt="Sushant Kumar"
+                        onerror="if(this.src.endsWith('png'))this.src='photo.jpg';else this.remove()"></div>
+            </div>
+        </div>
+    </header>
+
+    <style>
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px
+        }
+
+        .pj {
+            height: 100%;
+            padding: 22px;
+            transform-style: preserve-3d;
+            transition: transform .15s;
+            background: radial-gradient(circle at var(--x, 50%) var(--y, 0%), #a98bff30, transparent 60%), var(--card)
+        }
+
+        .pj b {
+            font-size: 1.7rem;
+            display: inline-block;
+            animation: bob 3s ease-in-out infinite
+        }
+
+        @keyframes bob {
+            50% {
+                translate: 0 -6px
+            }
+        }
+
+        .pj p {
+            color: var(--mute);
+            margin: 8px 0 14px
+        }
+    </style>
+    <section class="wrap" id="work">
+        <p class="mono rv">01 / PROJECTS</p>
+        <h2 class="rv">Selected work</h2>
+        <div class="filters rv"><button class="btn" data-f="all" aria-pressed="true">All</button><button class="btn"
+                data-f="web" aria-pressed="false">Web</button><button class="btn" data-f="ai"
+                aria-pressed="false">AI</button></div>
+        <div class="grid">
+            <div class="rv" data-t="web">
+                <article class="glass pj"><b>📊</b>
+                    <h3>E-Commerce AI Sales Dashboard</h3>
+                    <p>A dashboard for exploring e-commerce sales data.</p><span class="mono">Django · Streamlit</span>
+                </article>
+            </div>
+            <div class="rv" data-t="web ai">
+                <article class="glass pj"><b>🔎</b>
+                    <h3>AI Company Research Assistant</h3>
+                    <p>Web scraping plus an LLM to research companies. Built in about 2 hours for a hackathon.</p><span
+                        class="mono">FastAPI · LLM · Vercel</span>
+                </article>
+            </div>
+            <div class="rv" data-t="ai">
+                <article class="glass pj"><b>🤖</b>
+                    <h3>Telegram AI Bot</h3>
+                    <p>A Telegram chatbot that handles messages using NLP.</p><span class="mono">Python · NLP · Bot
+                        API</span>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        #plot {
+            display: block;
+            width: 100%;
+            height: 280px;
+            touch-action: manipulation;
+            cursor: crosshair
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin-top: 12px
+        }
+
+        .row .btn,
+        .filters .btn {
+            padding: 6px 14px;
+            font-size: .8rem
+        }
+
+        .filters {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 16px
+        }
+
+        .filters .btn[aria-pressed=true] {
+            background: var(--b);
+            color: #07070d
+        }
+
+        .dotbtn {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid #fff6;
+            cursor: pointer;
+            padding: 0
+        }
+    </style>
+    <section class="wrap" id="play">
+        <p class="mono rv">LIVE DEMO</p>
+        <h2 class="rv">Data playground</h2>
+        <div class="glass rv" style="padding:16px">
+            <p style="color:var(--mute)">Tap the box to add data points and watch the best-fit line update.</p>
+            <canvas id="plot" aria-label="Scatter plot, tap to add points"></canvas>
+            <p class="mono" id="stats" aria-live="polite"></p>
+            <div class="row"><button class="btn" id="rand">Random data</button><button class="btn"
+                    id="reset">Reset</button></div>
+        </div>
+    </section>
+
+    <style>
+        .term {
+            padding: 16px;
+            font: 400 .8rem/1.7 'JetBrains Mono', monospace;
+            background: #000a
+        }
+
+        #out {
+            height: 190px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere
+        }
+
+        .cmds {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 10px 0
+        }
+
+        .cmds button {
+            padding: 4px 12px;
+            font-size: .75rem
+        }
+
+        #form {
+            display: flex;
+            gap: 8px;
+            border-top: 1px solid var(--line);
+            padding-top: 10px
+        }
+
+        #in {
+            flex: 1;
+            min-width: 0;
+            background: none;
+            border: 0;
+            outline: none
+        }
+    </style>
+    <section class="wrap" id="term">
+        <p class="mono rv">02 / INTERACTIVE</p>
+        <h2 class="rv">Ask my terminal</h2>
+        <div class="glass term rv">
+            <div id="out" aria-live="polite">Tap a command or type "help".</div>
+            <div class="cmds"><button class="btn">about</button><button class="btn">skills</button><button
+                    class="btn">projects</button><button class="btn">contact</button><button class="btn">clear</button>
+            </div>
+            <form id="form"><span style="color:var(--a)">$</span><input id="in" aria-label="Terminal command"
+                    autocomplete="off" placeholder="type here"></form>
+        </div>
+    </section>
+
+    <style>
+        .marq {
+            overflow: hidden;
+            white-space: nowrap;
+            margin-bottom: 12px
+        }
+
+        .marq div {
+            display: inline-block;
+            animation: run 20s linear infinite
+        }
+
+        .marq:nth-of-type(2) div {
+            animation-direction: reverse
+        }
+
+        .marq span {
+            display: inline-block;
+            padding: 8px 18px;
+            margin-right: 12px
+        }
+
+        @keyframes run {
+            to {
+                transform: translateX(-50%)
+            }
+        }
+    </style>
+    <section class="wrap" id="skills">
+        <p class="mono rv">03 / STACK</p>
+        <h2 class="rv">Skills</h2>
+        <div class="marq rv">
+            <div><span class="glass">Python</span><span class="glass">SQL</span><span class="glass">Pandas</span><span
+                    class="glass">NumPy</span><span class="glass">Scikit-learn</span></div>
+        </div>
+        <div class="marq rv">
+            <div><span class="glass">Django</span><span class="glass">FastAPI</span><span
+                    class="glass">Streamlit</span><span class="glass">HTML/CSS</span><span class="glass">Git</span>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .time {
+            position: relative;
+            padding-left: 26px
+        }
+
+        .time:before {
+            content: "";
+            position: absolute;
+            left: 5px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(var(--a), var(--b), var(--c))
+        }
+
+        .step {
+            padding: 16px 18px;
+            margin-bottom: 14px;
+            position: relative
+        }
+
+        .step:before {
+            content: "";
+            position: absolute;
+            left: -26px;
+            top: 22px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--a);
+            animation: pulse 1.8s infinite
+        }
+
+        @keyframes pulse {
+            from {
+                box-shadow: 0 0 0 0 #5ef2d6aa
+            }
+
+            to {
+                box-shadow: 0 0 0 12px #5ef2d600
+            }
+        }
+    </style>
+    <section class="wrap">
+        <p class="mono rv">04 / JOURNEY</p>
+        <h2 class="rv">So far</h2>
+        <div class="time">
+            <div class="glass step rv">
+                <h3>B.Tech Computer Engineering (Data Science)</h3>LNCT Excellence · 2022–2026
+            </div>
+            <div class="glass step rv">
+                <h3>Certifications</h3>Infosys Springboard (Python, DBMS) · Cisco Networking Academy · Wipro TalentNext
+            </div>
+            <div class="glass step rv">
+                <h3>Next: your team?</h3>Entry-level data analytics and Python roles. Open to relocating.
+            </div>
+        </div>
+    </section>
+
+    <section class="wrap" id="bugs">
+        <p class="mono rv">MINI GAME</p>
+        <h2 class="rv">Catch the bug</h2>
+        <div class="glass rv" style="padding:16px">
+            <p class="mono" id="score" aria-live="polite">Catch as many bugs as you can in 15 seconds.</p>
+            <div id="game"><button id="bug" aria-label="Catch the bug">🐞</button></div>
+            <button class="btn" id="start">Start debugging</button>
+        </div>
+    </section>
+
+    <section class="wrap" id="contact" style="text-align:center">
+        <p class="mono rv">05 / CONTACT</p>
+        <h2 class="rv grad">Let's build something together</h2>
+        <div class="rv"><textarea id="msg" aria-label="Your message"
+                placeholder="Write a quick message..."></textarea><br>
+            <button class="btn fill" id="send">Send via email app →</button>
+            <p style="margin:16px 0">sushiiverma4625@gmail.com</p>
+            <a class="btn fill" href="mailto:sushiiverma4625@gmail.com">Email me</a>
+            <button class="btn" id="copy">Copy email</button>
+            <a class="btn" href="https://www.linkedin.com/in/sushant-kumar-029352289" target="_blank"
+                rel="noopener">LinkedIn</a>
+            <a class="btn" href="https://github.com/sushant-sys" target="_blank" rel="noopener">GitHub</a>
+        </div>
+    </section>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Sora:wght@300;400;600&family=Caveat:wght@700&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: Sora, system-ui, sans-serif;
+            font-size: 14px;
+            letter-spacing: .01em
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: Syne, Sora, system-ui, sans-serif;
+            font-weight: 800;
+            letter-spacing: -.01em
+        }
+
+        h2:not(.grad) {
+            background: linear-gradient(90deg, var(--ink) 40%, var(--a), var(--b));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            width: fit-content
+        }
+
+        h3 {
+            color: var(--a)
+        }
+
+        .type,
+        .hero p.mono+h1+p {
+            font-family: Caveat, cursive;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--c)
+        }
+
+        p.mono:not(#stats):not(#score) {
+            letter-spacing: .25em;
+            text-transform: uppercase
+        }
+
+        .btn,
+        nav {
+            letter-spacing: .03em
+        }
+
+        #top {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            z-index: 35;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            opacity: 0;
+            visibility: hidden;
+            background: #12121f
+        }
+
+        #top.show {
+            opacity: 1;
+            visibility: visible
+        }
+    </style>
+    <button class="btn" id="top" aria-label="Back to top">↑</button>
+    <style>
+        .ring {
+            z-index: 2;
+            pointer-events: none
+        }
+
+        .blob {
+            inset: 30px 55px;
+            padding: 3px;
+            border-radius: 120px 120px 24px 24px;
+            animation: none;
+            background: conic-gradient(from var(--ang), var(--a), var(--b), var(--c), var(--a));
+            box-shadow: 0 0 40px #a98bff66;
+            transition: transform .2s;
+            cursor: pointer
+        }
+
+        @property --ang {
+            syntax: "<angle>";
+            initial-value: 0deg;
+            inherits: false
+        }
+
+        .blob {
+            animation: turn 4s linear infinite
+        }
+
+        @keyframes turn {
+            to {
+                --ang: 360deg
+            }
+        }
+
+        .face:after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: -30%;
+            height: 30%;
+            background: linear-gradient(transparent, #5ef2d655, transparent);
+            animation: scan 3.5s linear infinite
+        }
+
+        @keyframes scan {
+            to {
+                top: 100%
+            }
+        }
+
+        #game {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+            margin: 12px 0
+        }
+
+        #bug {
+            position: absolute;
+            left: 45%;
+            top: 40%;
+            font-size: 2rem;
+            background: none;
+            border: 0;
+            cursor: pointer;
+            transition: left .25s, top .25s;
+            display: none
+        }
+
+        #msg {
+            width: 100%;
+            max-width: 420px;
+            min-height: 80px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 12px;
+            color: var(--ink);
+            font: inherit;
+            margin-bottom: 10px
+        }
+    </style>
+    <script>
+        const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+        let calm = false, mx = -999, my = -999;
+        const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+        setTimeout(() => $("#boot").classList.add("done"), 1400);
+        $$(".marq div").forEach(d => d.innerHTML += d.innerHTML + d.innerHTML + d.innerHTML);
+
+        const c = $("#net"), x = c.getContext("2d"); let dots = [];
+        function size() {
+            c.width = innerWidth; c.height = innerHeight;
+            dots = Array.from({ length: Math.min(90, innerWidth / 10 | 0) }, () => ({ x: Math.random() * c.width, y: Math.random() * c.height, vx: Math.random() - .5, vy: Math.random() - .5 }));
+        }
+        function draw() {
+            if (!calm) {
+                x.clearRect(0, 0, c.width, c.height);
+                dots.forEach((p, i) => {
+                    p.x = (p.x + p.vx + c.width) % c.width; p.y = (p.y + p.vy + c.height) % c.height;
+                    x.fillStyle = css("--a"); x.fillRect(p.x, p.y, 2, 2);
+                    for (const q of dots.slice(i + 1).concat({ x: mx, y: my })) {
+                        const d = Math.hypot(p.x - q.x, p.y - q.y);
+                        if (d < 110) { x.strokeStyle = `rgba(169,139,255,${(1 - d / 110) * .5})`; x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(q.x, q.y); x.stroke() }
+                    }
+                });
+            }
+            requestAnimationFrame(draw);
+        }
+        size(); draw(); addEventListener("resize", () => { if (c.width !== innerWidth) size() });
+
+        function move(e) { mx = e.clientX; my = e.clientY; $("#light").style.left = mx + "px"; $("#light").style.top = my + "px" }
+        addEventListener("pointermove", move); addEventListener("pointerdown", e => {
+            move(e); if (calm) return;
+            for (let i = 0; i < 12; i++) {
+                const p = document.createElement("i"), a = i / 12 * 6.283; p.className = "spark";
+                p.style.cssText = `left:${mx}px;top:${my}px;background:${["#5ef2d6", "#a98bff", "#ff7eb6"][i % 3]}`; document.body.append(p);
+                p.animate([{ opacity: 1 }, { transform: `translate(${Math.cos(a) * 60}px,${Math.sin(a) * 60}px) scale(0)`, opacity: 0 }], { duration: 600, easing: "ease-out" }).onfinish = () => p.remove();
+            }
+        });
+
+        const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("in", e.isIntersecting)), { threshold: .1 });
+        $$(".rv").forEach(el => io.observe(el));
+        addEventListener("scroll", () => $("#prog").style.transform = `scaleX(${scrollY / (document.documentElement.scrollHeight - innerHeight)})`, { passive: true });
+
+        $$(".pj").forEach(k => {
+            k.addEventListener("pointermove", e => {
+                const r = k.getBoundingClientRect(), a = (e.clientX - r.left) / r.width, b = (e.clientY - r.top) / r.height;
+                k.style.setProperty("--x", a * 100 + "%"); k.style.setProperty("--y", b * 100 + "%");
+                if (!calm) k.style.transform = `perspective(700px) rotateY(${(a - .5) * 14}deg) rotateX(${(.5 - b) * 14}deg)`;
+            });
+            ["pointerleave", "pointerup", "pointercancel"].forEach(n => k.addEventListener(n, () => k.style.transform = ""));
+        });
+
+        const roles = ["Python Developer", "Data Analyst", "AI Tool Builder"]; let n = 0, len = 16, del = true;
+        (function type() {
+            let wait = 1500;
+            if (!calm) {
+                len += del ? -1 : 1; $("#type").textContent = roles[n].slice(0, len); wait = del ? 40 : 90;
+                if (!del && len >= roles[n].length) { del = true; wait = 1500 } else if (del && len <= 0) { del = false; n = (n + 1) % roles.length }
+            }
+            setTimeout(type, wait);
+        })();
+
+        const answers = {
+            help: "about · skills · projects · contact · clear",
+            about: "Sushant Kumar, Computer Engineering (Data Science). Looking for data and Python roles.",
+            skills: "Python, SQL, Pandas, NumPy, Scikit-learn, Django, FastAPI, Streamlit, Git",
+            projects: "1. E-Commerce AI Sales Dashboard\n2. AI Company Research Assistant\n3. Telegram AI Bot",
+            contact: "sushiiverma4625@gmail.com\ngithub.com/sushant-sys"
+        };
+        let timer;
+        function run(cmd) {
+            cmd = cmd.trim().toLowerCase(); if (!cmd) return;
+            clearInterval(timer); const o = $("#out");
+            if (cmd === "clear") { o.textContent = ""; return }
+            const text = Object.hasOwn(answers, cmd) ? answers[cmd] : 'command not found. try "help"';
+            const done = o.textContent + "\n\n$ " + cmd + "\n"; let i = 0;
+            timer = setInterval(() => { i += calm ? text.length : 2; o.textContent = done + text.slice(0, i); o.scrollTop = o.scrollHeight; if (i >= text.length) clearInterval(timer) }, 20);
+        }
+        $$(".cmds button").forEach(b => b.onclick = () => run(b.textContent));
+        $("#form").onsubmit = e => { e.preventDefault(); run($("#in").value); $("#in").value = "" };
+
+
+        const themes = [["#5ef2d6", "#a98bff", "#ff7eb6"], ["#ffd166", "#ff7b54", "#ef476f"], ["#9dff5c", "#3fd0ff", "#7c83ff"]]; let th = 0;
+        $("#theme").onclick = () => { th = (th + 1) % themes.length;["--a", "--b", "--c"].forEach((v, i) => document.documentElement.style.setProperty(v, themes[th][i])); plot() };
+
+        $$("[data-f]").forEach(b => b.onclick = () => {
+            $$("[data-f]").forEach(o => o.setAttribute("aria-pressed", o === b));
+            $$("[data-t]").forEach(k => k.style.display = b.dataset.f === "all" || k.dataset.t.includes(b.dataset.f) ? "" : "none");
+        });
+
+        const pc = $("#plot"), px = pc.getContext("2d"); let data = [];
+        function plot() {
+            const w = pc.width = pc.clientWidth, h = pc.height = pc.clientHeight;
+            px.strokeStyle = "#ffffff14"; px.beginPath();
+            for (let i = 0; i <= w; i += 40) { px.moveTo(i, 0); px.lineTo(i, h) }
+            for (let j = 0; j <= h; j += 40) { px.moveTo(0, j); px.lineTo(w, j) }
+            px.stroke();
+            const n = data.length; let msg = "points: " + n;
+            if (n > 1) {
+                const mX = data.reduce((t, p) => t + p.x, 0) / n, mY = data.reduce((t, p) => t + p.y, 0) / n;
+                let xy = 0, xx = 0, yy = 0; data.forEach(p => { xy += (p.x - mX) * (p.y - mY); xx += (p.x - mX) ** 2; yy += (p.y - mY) ** 2 });
+                if (xx) {
+                    const m = xy / xx, k = mY - m * mX, y = v => h - (m * v + k) * h;
+                    px.strokeStyle = css("--c"); px.lineWidth = 3; px.beginPath(); px.moveTo(0, y(0)); px.lineTo(w, y(1)); px.stroke();
+                    msg += " · slope: " + m.toFixed(2) + (yy ? " · R²: " + (xy * xy / (xx * yy)).toFixed(2) : "");
+                }
+            }
+            px.fillStyle = css("--a"); data.forEach(p => { px.beginPath(); px.arc(p.x * w, h - p.y * h, 5, 0, 7); px.fill() });
+            $("#stats").textContent = msg;
+        }
+        pc.addEventListener("click", e => { const r = pc.getBoundingClientRect(); data.push({ x: (e.clientX - r.left) / r.width, y: 1 - (e.clientY - r.top) / r.height }); plot() });
+        $("#rand").onclick = () => { const m = Math.random() * 1.2 - .6; data = Array.from({ length: 25 }, () => { const v = Math.random(); return { x: v, y: Math.min(.96, Math.max(.04, .5 + m * (v - .5) + (Math.random() - .5) * .25)) } }); plot() };
+        $("#reset").onclick = () => { data = []; plot() };
+        addEventListener("resize", plot); plot();
+
+        $("#copy").onclick = async e => { try { await navigator.clipboard.writeText("sushiiverma4625@gmail.com"); e.target.textContent = "Copied ✓" } catch { e.target.textContent = "Select and copy above" } setTimeout(() => e.target.textContent = "Copy email", 2000) };
+
+        $("#top").onclick = () => scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+        addEventListener("scroll", () => $("#top").classList.toggle("show", scrollY > 500), { passive: true });
+
+        const glyphs = "01<>/#$%&*";
+        const decode = new IntersectionObserver(es => es.forEach(e => {
+            if (!e.isIntersecting) return; decode.unobserve(e.target); if (calm) return;
+            const el = e.target, t = el.textContent; let i = 0;
+            const id = setInterval(() => { i += .5; el.textContent = [...t].map((ch, k) => k < i || ch === " " ? ch : glyphs[Math.random() * glyphs.length | 0]).join(""); if (i >= t.length) clearInterval(id) }, 35);
+        }), { threshold: .6 });
+        $$("h2").forEach(h => decode.observe(h));
+
+        const blob = $(".blob");
+        blob.addEventListener("pointermove", e => { if (calm) return; const r = blob.getBoundingClientRect(); blob.style.transform = `perspective(600px) rotateY(${((e.clientX - r.left) / r.width - .5) * 24}deg) rotateX(${(.5 - (e.clientY - r.top) / r.height) * 24}deg) scale(1.05)` });
+        ["pointerleave", "pointerup", "pointercancel"].forEach(n => blob.addEventListener(n, () => blob.style.transform = ""));
+
+        const bug = $("#bug"); let score = 0, left = 0, round, best = 0;
+        function hop() { bug.style.left = Math.random() * 85 + "%"; bug.style.top = Math.random() * 75 + "%" }
+        function status() { $("#score").textContent = `Time: ${left}s · Fixed: ${score} · Best: ${best}` }
+        $("#start").onclick = () => {
+            clearInterval(round); score = 0; left = 15; bug.style.display = "block"; hop(); status(); let t = 0;
+            round = setInterval(() => {
+                if (++t % 2 === 0) left--;
+                if (left <= 0) { clearInterval(round); bug.style.display = "none"; best = Math.max(best, score); $("#score").textContent = `Done! You fixed ${score} bugs. Best: ${best}`; return }
+                hop(); status();
+            }, 500);
+        };
+        bug.onclick = () => { score++; hop(); status() };
+
+        $("#send").onclick = () => { location.href = "mailto:sushiiverma4625@gmail.com?subject=" + encodeURIComponent("Hello from your portfolio") + "&body=" + encodeURIComponent($("#msg").value) };
+
+        $("#motion").onclick = e => { calm = !calm; document.body.classList.toggle("calm", calm); e.target.textContent = calm ? "▶" : "⏸"; if (calm) $$(".rv").forEach(el => el.classList.add("in")) };
+    </script>
+</body>
+
+</html>
